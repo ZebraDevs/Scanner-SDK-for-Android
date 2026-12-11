@@ -1,8 +1,20 @@
 package com.zebra.scannercontrol.app.barcode;
 
+import androidx.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Encodes a string as a Code 128B barcode.
+ *
+ * <p>Instantiate with the string to encode; then read the symbol array via
+ * {@link #getArray()}, the pixel width via {@link #getWidth()}, and the
+ * symbol count via {@link #getLen()}.</p>
+ *
+ * <p>On an unsupported character ({@code > 0x7F}) or an unmapped code point,
+ * the output array is set to an empty array.</p>
+ */
 public class GenerateBarcode128B {
 
     private static final int BARCODE128STARTB = BARCODE128(211214);
@@ -148,7 +160,7 @@ public class GenerateBarcode128B {
         return (CODE6(a) | (CODE5(a)*4) | (CODE4(a)*16) | (CODE3(a)*64) | (CODE2(a)*256) | (CODE1(a)*1024));
     }
 
-    private static final char s_bc128Bcode_widths[] = {
+    private static final int[] s_bc128Bcode_widths = {
             0,
             (4+1+1+1+3+1), // FNC1
             (4+1+1+1+1+3), // FNC2
@@ -363,7 +375,7 @@ public class GenerateBarcode128B {
             BARCODE128STOP      // 2331112	Stop
     };
 
-    private static final char [] s_bc128Bnum_code_widths = {
+    private static final int[] s_bc128Bnum_code_widths = {
             (2+1+2+2+2+2), //	space
             (2+2+2+1+2+2), //	!
             (2+2+2+2+2+1), //	"
@@ -473,83 +485,71 @@ public class GenerateBarcode128B {
             BARCODE128STOPWIDTH      // 2331112	Stop
     };
 
-    private String input;
-    private int [] output;
-    private int width;
+    private final String input;
+    private int[]  output;
+    private int    width;
 
-    public GenerateBarcode128B(String input) {
-
+    /**
+     * Encodes the given string as a Code 128B barcode.
+     *
+     * @param input printable ASCII string to encode (chars 0x20–0x7F; FNC1–FNC4 via 0x01–0x04)
+     */
+    public GenerateBarcode128B(@NonNull String input) {
         this.input = input;
-
         generate();
     }
 
-    public int getLen () {
-        return output.length;
-    }
+    /** Returns the number of encoded symbol words (including start, check, and stop). */
+    public int getLen()    { return output.length; }
 
-    public int getWidth () {
-        return width;
-    }
+    /** Returns the total pixel width of the barcode. */
+    public int getWidth()  { return width; }
 
-    public int [] getArray () {
-        return output;
-    }
+    /** Returns the encoded symbol array. Empty if encoding failed. */
+    @NonNull
+    public int[] getArray() { return output; }
 
-    private void generate () {
-
+    private void generate() {
         width = 0;
 
         int barcode;
         int ctrl_code = BARCODE128STARTBNO;
 
-        List<Integer> outputList = new ArrayList<Integer>();
+        final List<Integer> outputList = new ArrayList<>();
         outputList.add(BARCODE128STARTB);
         width = BARCODE128STOPWIDTH;
 
-        for (int i=0; i<input.length(); i++) {
-            int c = input.charAt(i);
-//        while(input[0])
-//        {
-            if(c > 127) {
-                output = new int [0];
+        for (int i = 0; i < input.length(); i++) {
+            final int c = input.charAt(i);
+            if (c > 127) {
+                output = new int[0];
                 return;
             }
             barcode = s_bc128Bcodes[c];
-            width += s_bc128Bcode_widths[c];
-            if(barcode == 0) {
-                output = new int [0];
+            width  += s_bc128Bcode_widths[c];
+            if (barcode == 0) {
+                output = new int[0];
                 return;
             }
-            switch(c) {
-                case 1: // FUNC1
-                    ctrl_code += outputList.size()*102;
-                    break;
-                case 2: // FUNC2
-                    ctrl_code += outputList.size()*97;
-                    break;
-                case 3: // FUNC3
-                    ctrl_code += outputList.size()*96;
-                    break;
-                case 4: // FUNC4
-                    ctrl_code += outputList.size()*100;
-                    break;
-                default:
-                    ctrl_code += outputList.size()*(c - 32);
-                    break;
+            switch (c) {
+                case 1: ctrl_code += outputList.size() * 102; break; // FNC1
+                case 2: ctrl_code += outputList.size() * 97;  break; // FNC2
+                case 3: ctrl_code += outputList.size() * 96;  break; // FNC3
+                case 4: ctrl_code += outputList.size() * 100; break; // FNC4
+                default: ctrl_code += outputList.size() * (c - 32);  break;
             }
             outputList.add(barcode);
         }
+
         ctrl_code %= 103;
         outputList.add(s_bc128Bnum_codes[ctrl_code]);
         width += s_bc128Bnum_code_widths[ctrl_code];
         outputList.add(BARCODE128STOP);
         width += BARCODE128STOPWIDTH;
 
-        output = new int [outputList.size()];
-        int i = 0;
-        for (Integer j: outputList) {
-            output[i++] = j;
+        output = new int[outputList.size()];
+        for (int i = 0; i < outputList.size(); i++) {
+            output[i] = outputList.get(i);
         }
     }
 }

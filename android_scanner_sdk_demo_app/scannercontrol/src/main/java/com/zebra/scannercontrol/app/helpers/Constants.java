@@ -13,6 +13,7 @@ import java.util.List;
  */
 public class Constants {
     public static final String PREFS_NAME = "BarcodeScannerPrefs";
+    public static final String PREFERENCES_FILE = "Prefs"; //Desired preferences file
 
     //For Debugging
     public static final boolean DEBUG = true;
@@ -23,10 +24,21 @@ public class Constants {
         TYPE_DEBUG, TYPE_ERROR
     }
 
+    //For SplashScreenActivity
+    public static final long SPLASH_DISPLAY_LENGTH_MS = 2_000L;
+    public static final String PERMISSION_BLUETOOTH_SCAN = "android.permission.BLUETOOTH_SCAN";
+    public static final String PERMISSION_BLUETOOTH_CONNECT = "android.permission.BLUETOOTH_CONNECT";
+    public static final String PERMISSION_BLUETOOTH_ADVERTISE = "android.permission.BLUETOOTH_ADVERTISE";
+    public static final String PERMISSION_POST_NOTIFICATIONS = "android.permission.POST_NOTIFICATIONS";
+
+    public static final int INVALID_SCANNER_ID = -1;
+
+
     //For shared prefs
     public static final String PREF_OPMODE = "MOT_SETTING_OPMODE";
     public static final String PREF_SCANNER_DETECTION = "MOT_SETTING_SCANNER_DETECTION";
     public static final String PREF_SCANNER_CONNECTION = "MOT_SETTING_SCANNER_CONNECTION";
+    public static final String PREF_SCANNER_AUTO_RECONNECT = "MOT_SETTING_SCANNER_AUTO_RECONNECT";
     public static final String PREF_SCANNER_DISCOVERY = "MOT_SETTING_SCANNER_DISCOVERY";
     public static final String PREF_SCANNER_CLASSIC_FILTER = "MOT_SETTING_SCANNER_CLASSIC_FILTER";
 
@@ -38,7 +50,6 @@ public class Constants {
     public static final String PREF_EVENT_BINARY_DATA = "MOT_SETTING_EVENT_BINARY_DATA";
 
     public static final String PREF_DONT_SHOW_INSTRUCTIONS = "MOT_SETTING_DONT_SHOW_MSG";
-    public static final String PREF_DONT_SHOW_OVERLAY_INSTRUCTIONS = "MOT_SETTING_OVERLAY_DONT_SHOW_MSG";
 
     public static final String PREF_BT_ADDRESS = "MOT_SETTING_BT_ADDRESS";
 
@@ -100,7 +111,6 @@ public class Constants {
     //Handling automatic Intent
     public static final String IS_HANDLING_INTENT = "intent_handling";
     public static final String LOG_FILE_PATH  = "intent_log_file_path";
-    public static final String IS_DISPLAY_OVERLAY_DIALOG = "intent_display_overlay_dialog";
 
 
     //Intent Data

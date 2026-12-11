@@ -1,96 +1,66 @@
 package com.zebra.scannercontrol.app.barcode;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
- * // Input - NULL terminated
- * //  ASCII symbol from 0x20 (space) to 0x127 (DEL)
- * //  FNC1 - 0x01, FNC2 - 0x02, FNC3 - 0x03, FNC4 - 0x04
- * // Output - shall be length of input + 3 (Start, Control, Stop)
- * // Output unit format - LSB X1X1X2X2X3X3X4X4X5X5X6X60000 MSB
- * //                           ^   ^   ^   ^   ^   ^
- * //                          bar  |  bar  |  bar  |
- * //                             space   space   space
- * // XnXn -
- * //      00 - 1
- * //      01 - 2
- * //      10 - 3
- * //      11 - 4
- * // The stop symbol is always 2331112 - 0110100000000100
+ * Code 128B barcode generator. Ported from a C implementation.
+ *
+ * <p>Input: ASCII symbols from {@code 0x20} (space) to {@code 0x7F} (DEL);
+ * FNC1=0x01, FNC2=0x02, FNC3=0x03, FNC4=0x04.</p>
+ * <p>Output length: input length + 3 (Start symbol, Check symbol, Stop symbol).</p>
+ * <p>Output unit format: {@code LSB X1X1X2X2X3X3X4X4X5X5X6X60000 MSB}<br>
+ * where {@code XnXn}: 00=1, 01=2, 10=3, 11=4 module widths.</p>
+ * <p>The stop symbol is always {@code 2331112 = 0x0164}.</p>
+ *
+ * <p><b>Note:</b> {@link #getInput()}, {@link #getOutput()} and {@link #getWidth()} return
+ * static state from the last {@link #generateBarcode128B} call and are not thread-safe.</p>
  */
 class Barcode128 {
-    private static String TAG;
+
+    // -----------------------------------------------------------------------------------------
+    // Static result state (set by generateBarcode128B; read via getters)
+    // -----------------------------------------------------------------------------------------
 
     private static int[] input;
     private static int[] output;
-    private static int width;
+    private static int   width;
 
+    // -----------------------------------------------------------------------------------------
+    // Helper computations (private — implementation details of BARCODE128 encoding)
+    // -----------------------------------------------------------------------------------------
 
-    public static int CODE1(int a) {
-        int result = ((a % 10) - 1);
-        return result;
+    private static int CODE1(int a) { return (a % 10) - 1; }
+    private static int CODE2(int a) { return (a / 10) % 10 - 1; }
+    private static int CODE3(int a) { return (a / 100) % 10 - 1; }
+    private static int CODE4(int a) { return (a / 1000) % 10 - 1; }
+    private static int CODE5(int a) { return (a / 10000) % 10 - 1; }
+    private static int CODE6(int a) { return (a / 100000) % 10 - 1; }
+    private static int CODE7(int a) { return (a / 1000000) % 10 - 1; }
+
+    private static int BARCODE128(int a) {
+        return CODE6(a) | (CODE5(a) * 4) | (CODE4(a) * 16) | (CODE3(a) * 64)
+                | (CODE2(a) * 256) | (CODE1(a) * 1024);
     }
 
-    public static int CODE2(int a) {
-        int result = ((a / 10) % 10 - 1);
-        return result;
+    private static int BARCODE128STARTB()      { return BARCODE128(211214); }
+    private static int BARCODE128STARTBWIDTH() { return 2 + 1 + 1 + 2 + 1 + 4; }
+    private static int BARCODE128STARTBNO()    { return 104; }
+    private static int BARCODE128STOP() {
+        return CODE7(2331112) | (CODE6(2331112) * 4) | (CODE5(2331112) * 16)
+                | (CODE4(2331112) * 64) | (CODE3(2331112) * 256)
+                | (CODE2(2331112) * 1024) | (CODE1(2331112) * 4096);
     }
+    private static int BARCODE128STOPWIDTH() { return 2 + 3 + 3 + 1 + 1 + 1 + 2; }
 
-    public static int CODE3(int a) {
-        int result = ((a / 100) % 10 - 1);
-        return result;
-    }
+    // -----------------------------------------------------------------------------------------
+    // Lookup tables (private final — initialised once in the static block below)
+    // -----------------------------------------------------------------------------------------
 
-    public static int CODE4(int a) {
-        int result = ((a / 1000) % 10 - 1);
-        return result;
-    }
-
-    public static int CODE5(int a) {
-        int result = ((a / 10000) % 10 - 1);
-        return result;
-    }
-
-    public static int CODE6(int a) {
-        int result = ((a / 100000) % 10 - 1);
-        return result;
-    }
-
-    public static int CODE7(int a) {
-        int result = ((a / 1000000) % 10 - 1);
-        return result;
-    }
-
-    public static int BARCODE128(int a) {
-        return (CODE6(a) | (CODE5(a) * 4) | (CODE4(a) * 16) | (CODE3(a) * 64) | (CODE2(a) * 256)
-                | (CODE1(a) * 1024));
-    }
-
-    public static int BARCODE128STARTB() {
-        return BARCODE128(211214);
-    }
-
-    public static int BARCODE128STARTBWIDTH() {
-        return (2 + 1 + 1 + 2 + 1 + 4);
-    }
-
-    public static int BARCODE128STARTBNO() {
-        return 104;
-    }
-
-    public static int BARCODE128STOP() {
-        return (CODE7(2331112) | (CODE6(2331112) * 4) | (CODE5(2331112) * 16)
-                | (CODE4(2331112) * 64) | (CODE3(2331112) * 256) | (CODE2(2331112) * 1024)
-                | (CODE1(2331112) * 4096));
-    }
-
-    public static int BARCODE128STOPWIDTH() {
-        return (2 + 3 + 3 + 1 + 1 + 1 + 2);
-    }
-
-    public static int[] s_bc128Bcodes;
-    public static int[] s_bc128Bcode_widths;
-    public static int[] s_bc128Bnum_codes;
-    public static int[] s_bc128Bnum_code_widths;
+    private static final int[] s_bc128Bcodes;
+    private static final int[] s_bc128Bcode_widths;
+    private static final int[] s_bc128Bnum_codes;
+    private static final int[] s_bc128Bnum_code_widths;
 
     static {
         //Initialization
@@ -578,79 +548,82 @@ class Barcode128 {
         s_bc128Bnum_code_widths[106] = BARCODE128STOPWIDTH();      // 2331112	Stop
     }
 
-    public static int generateBarcode128B(int[] input, int[] output, int width) {
-        int len = 1;
+    // -----------------------------------------------------------------------------------------
+    // Barcode generation
+    // -----------------------------------------------------------------------------------------
+
+    /**
+     * Encodes the given input array as a Code 128B barcode into {@code output}.
+     *
+     * <p>The {@code width} parameter is reserved for future use and is currently unused.</p>
+     *
+     * @param input  array of ASCII/FNC code-point integers to encode
+     * @param output pre-allocated array that receives the encoded symbol words;
+     *               must be at least {@code input.length + 3} elements
+     * @param width  reserved — currently unused
+     * @return the number of symbols written (input length + 3), or {@code 0} on error
+     */
+    public static int generateBarcode128B(@NonNull int[] input, @NonNull int[] output, int width) {
+        int len          = 1;
         int barcode;
-        int ctrl_code = BARCODE128STARTBNO();
+        int ctrl_code    = BARCODE128STARTBNO();
         int barcodeWidth;
-
         int outputPointer = 0;
-        int inputPointer = 0;
+        int inputPointer  = 0;
 
-        output[outputPointer] = BARCODE128STARTB();
-        outputPointer++;
+        output[outputPointer++] = BARCODE128STARTB();
         barcodeWidth = BARCODE128STOPWIDTH();
 
         while (inputPointer < input.length) {
             if (input[inputPointer] > 127) {
                 return 0;
             }
-            barcode = s_bc128Bcodes[input[inputPointer]];
+            barcode       = s_bc128Bcodes[input[inputPointer]];
             barcodeWidth += s_bc128Bcode_widths[input[inputPointer]];
             if (barcode == 0) {
                 return 0;
             }
             switch (input[inputPointer]) {
-                case 1: // FUNC1
-                    ctrl_code += len * 102;
-                    break;
-                case 2: // FUNC2
-                    ctrl_code += len * 97;
-                    break;
-                case 3: // FUNC3
-                    ctrl_code += len * 96;
-                    break;
-                case 4: // FUNC4
-                    ctrl_code += len * 100;
-                    break;
-                default:
-                    ctrl_code += len * (input[inputPointer] - 32);
-                    break;
+                case 1: ctrl_code += len * 102; break; // FNC1
+                case 2: ctrl_code += len * 97;  break; // FNC2
+                case 3: ctrl_code += len * 96;  break; // FNC3
+                case 4: ctrl_code += len * 100; break; // FNC4
+                default: ctrl_code += len * (input[inputPointer] - 32); break;
             }
-            output[outputPointer] = barcode;
-            outputPointer++;
+            output[outputPointer++] = barcode;
             inputPointer++;
             len++;
         }
         ctrl_code %= 103;
 
-        output[outputPointer] = s_bc128Bnum_codes[ctrl_code];
-        barcodeWidth += s_bc128Bnum_code_widths[ctrl_code];
+        output[outputPointer]  = s_bc128Bnum_codes[ctrl_code];
+        barcodeWidth          += s_bc128Bnum_code_widths[ctrl_code];
         outputPointer++;
         len++;
-        output[outputPointer] = BARCODE128STOP();
-        barcodeWidth += BARCODE128STOPWIDTH();
+
+        output[outputPointer]  = BARCODE128STOP();
+        barcodeWidth          += BARCODE128STOPWIDTH();
         len++;
 
-        Barcode128.width = barcodeWidth;
-        Barcode128.input = input;
+        Barcode128.width  = barcodeWidth;
+        Barcode128.input  = input;
         Barcode128.output = output;
 
-        /*if (width > 0) {
-
-        }*/
         return len;
     }
 
-    public static int[] getInput() {
-        return input;
-    }
+    // -----------------------------------------------------------------------------------------
+    // State accessors (return results of the last generateBarcode128B call)
+    // -----------------------------------------------------------------------------------------
 
-    public static int[] getOutput() {
-        return output;
-    }
+    /** Returns the input array from the last {@link #generateBarcode128B} call, or {@code null}. */
+    @Nullable
+    public static int[] getInput()  { return input;  }
 
-    public static int getWidth() {
-        return width;
-    }
+    /** Returns the output array from the last {@link #generateBarcode128B} call, or {@code null}. */
+    @Nullable
+    public static int[] getOutput() { return output; }
+
+    /** Returns the computed barcode width from the last {@link #generateBarcode128B} call. */
+    public static int   getWidth()  { return width;  }
 }
