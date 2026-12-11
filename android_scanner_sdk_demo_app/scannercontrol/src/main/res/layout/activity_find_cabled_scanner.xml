@@ -1,31 +1,37 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/linear_find_cabled_scanner"
     android:background="@color/colorPrimary"
     android:orientation="vertical"
-    android:id="@+id/linear_find_cabled_scanner"
-    tools:context="com.zebra.scannercontrol.app.activities.AboutActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.AboutActivity">
+
     <LinearLayout
-        android:padding="18dp"
-        android:background="@color/white"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="18dp">
+
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:layout_gravity="left">
+            android:layout_gravity="start"
+            android:layout_marginStart="@dimen/app_margin_left"
+            android:layout_marginEnd="@dimen/app_margin_right"
+            android:gravity="center_vertical">
+
             <ImageView
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:src="@drawable/nav_find_cabled_scanners"
-                android:padding="10dp" />
+                android:contentDescription="@string/content_desc"
+                android:padding="10dp"
+                android:src="@drawable/nav_find_cabled_scanners" />
+
             <TextView
                 style="@style/roboto_medium_16dp"
                 android:layout_width="wrap_content"
@@ -34,6 +40,7 @@
                 android:gravity="center_vertical"
                 android:textAlignment="gravity" />
         </TableRow>
+
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -65,11 +72,11 @@
                     style="@style/roboto_medium_16dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Com Protocol = SNAPI"
-                    android:gravity="center_horizontal"
-                    android:textAlignment="gravity"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="10dp" />
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_horizontal"
+                    android:text="@string/com_protocol_snapi"
+                    android:textAlignment="gravity" />
             </LinearLayout>
         </ScrollView>
     </LinearLayout>

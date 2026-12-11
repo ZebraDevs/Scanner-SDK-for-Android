@@ -4,11 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
 
     android:background="@color/light_gray"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.ScanSpeedAnalyticsActivity"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.ScanSpeedAnalyticsActivity"
     tools:showIn="@layout/app_bar_scan_speed_analytics">
 
     <LinearLayout
@@ -21,43 +20,6 @@
             android:layout_width="match_parent"
             android:layout_height="10dp"
             android:background="@color/light_gray" />
-<!--
-        <TableRow
-            android:id="@+id/tbl_row_SSA_symbology_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/white">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_marginLeft="@dimen/app_margin_left"
-                android:layout_weight="60"
-                android:background="@android:color/transparent"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txt_SSA_symbology_name"
-                    style="@style/roboto_medium_16dp"
-                    android:layout_height="wrap_content" />
-
-            </LinearLayout>
-        </TableRow>
-
-        <TableRow
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:background="@android:color/white" >
-
-            <TextView
-                android:id="@+id/txt_ssa_symbology_name"
-                style="@style/roboto_medium_16dp"
-                android:layout_marginLeft="@dimen/app_margin_left"
-                android:layout_height="match_parent" />
-        </TableRow>
--->
-
 
         <TableRow
             android:id="@+id/tbl_row_slowest_decode_image_title"
@@ -92,23 +54,8 @@
             android:layout_height="220dp"
             android:background="@android:color/white">
 
-            <!--<LinearLayout-->
-            <!--android:layout_width="0dp"-->
-            <!--android:layout_height="60dp"-->
-            <!--android:layout_marginLeft="@dimen/app_margin_left"-->
-            <!--android:layout_weight="60"-->
-            <!--android:background="@android:color/transparent"-->
-            <!--android:gravity="center_vertical"-->
-            <!--android:orientation="vertical">-->
 
-            <!--<ImageView-->
-            <!--android:id="@+id/imageview_slowest_decode_image"-->
-            <!--android:layout_width="wrap_content"-->
-            <!--android:layout_height="wrap_content" />-->
-
-            <!--</LinearLayout>-->
-
-            <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginLeft="@dimen/app_margin_left"
@@ -134,7 +81,7 @@
                     android:textColor="@android:color/black"
                     android:textSize="40sp" />
 
-                <com.zebra.scannercontrol.app.helpers.DotsProgressBar
+                <com.zebra.scannercontrol.app.helpers.ui.DotsProgressBar
                     android:id="@+id/dotProgressbar_slowestDecodeImage"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
@@ -181,7 +128,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/white"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
 
             <TextView
                 android:id="@+id/txtSlowestDecodeTime"
@@ -209,7 +156,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/white"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
 
             <TextView
                 android:id="@+id/txtSlowestDecodeData"
@@ -241,7 +188,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/white"
-                android:orientation="horizontal"></LinearLayout>
+                android:orientation="horizontal" />
 
             <TextView
                 android:id="@+id/txtTotalScanCountLabel"
@@ -273,7 +220,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <com.zebra.scannercontrol.app.helpers.VerticalTextView
+                <com.zebra.scannercontrol.app.helpers.ui.VerticalTextView
                     android:id="@+id/txtBarchartXAxisName"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
@@ -285,12 +232,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <!--<TextView-->
-                        <!--android:layout_width="100dp"-->
-                        <!--android:layout_height="match_parent"-->
-                        <!--android:gravity="center|right"-->
-                        <!--android:layout_gravity="center"-->
-                        <!--android:text=""/>-->
+
                     <com.github.mikephil.charting.charts.BarChart
                         android:id="@+id/barchart"
                         android:layout_width="match_parent"

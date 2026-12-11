@@ -1,11 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/linear_settings"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorPrimary"
     android:orientation="vertical"
-    android:id="@+id/linear_settings"
-    tools:context="com.zebra.scannercontrol.app.activities.SettingsActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.SettingsActivity">
 
     <ScrollView
         android:background="@color/light_gray"
@@ -54,32 +55,32 @@
 
 
             <!--<TableRow-->
-                <!--android:layout_width="match_parent"-->
-                <!--android:layout_height="wrap_content"-->
-                <!--android:background="@android:color/white">-->
+            <!--android:layout_width="match_parent"-->
+            <!--android:layout_height="wrap_content"-->
+            <!--android:background="@android:color/white">-->
 
-                <!--<LinearLayout-->
-                    <!--android:layout_width="0dp"-->
-                    <!--android:layout_height="60dp"-->
-                    <!--android:layout_marginLeft="18dp"-->
-                    <!--android:layout_weight="85"-->
-                    <!--android:background="@android:color/white"-->
-                    <!--android:gravity="center_vertical"-->
-                    <!--android:orientation="vertical">-->
+            <!--<LinearLayout-->
+            <!--android:layout_width="0dp"-->
+            <!--android:layout_height="60dp"-->
+            <!--android:layout_marginLeft="18dp"-->
+            <!--android:layout_weight="85"-->
+            <!--android:background="@android:color/white"-->
+            <!--android:gravity="center_vertical"-->
+            <!--android:orientation="vertical">-->
 
-                    <!--<TextView-->
-                        <!--android:layout_weight="40"-->
-                        <!--style="@style/roboto_medium_16dp"-->
-                        <!--android:layout_height="wrap_content"-->
-                        <!--android:text="@string/pairing_barcode_type"/>-->
-                <!--</LinearLayout>-->
-                <!--<Spinner-->
-                    <!--android:id="@+id/spinner_type"-->
-                    <!--android:layout_width="0dp"-->
-                    <!--android:layout_height="wrap_content"-->
-                    <!--android:layout_gravity="center"-->
-                    <!--android:layout_weight="60"-->
-                    <!--android:paddingEnd="18dp"/>-->
+            <!--<TextView-->
+            <!--android:layout_weight="40"-->
+            <!--style="@style/roboto_medium_16dp"-->
+            <!--android:layout_height="wrap_content"-->
+            <!--android:text="@string/pairing_barcode_type"/>-->
+            <!--</LinearLayout>-->
+            <!--<Spinner-->
+            <!--android:id="@+id/spinner_type"-->
+            <!--android:layout_width="0dp"-->
+            <!--android:layout_height="wrap_content"-->
+            <!--android:layout_gravity="center"-->
+            <!--android:layout_weight="60"-->
+            <!--android:paddingEnd="18dp"/>-->
 
             <!--</TableRow>-->
 
@@ -342,6 +343,36 @@
                     android:paddingEnd="18dp" />
             </TableRow>
 
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/white">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginLeft="18dp"
+                    android:layout_weight="85"
+                    android:background="@android:color/white"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txt_auto_reconnect"
+                        style="@style/roboto_medium_16dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/auto_reconnect"/>
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/autoReconnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="25"
+                    android:paddingEnd="18dp" />
+            </TableRow>
+
             <include layout="@layout/normal_divider" />
             <TableRow
                 android:layout_width="match_parent"
@@ -531,7 +562,7 @@
                         android:text="/Download"
                         android:singleLine="true"
                         android:ellipsize="marquee"
-                        android:marqueeRepeatLimit ="marquee_forever"
+                        android:marqueeRepeatLimit="marquee_forever"
                         android:scrollHorizontally="true"
                         />
                 </LinearLayout>
@@ -621,38 +652,38 @@
                     android:text="@string/other_settings_title" />
 
             </TableRow>
-        <include layout="@layout/normal_divider" />
+            <include layout="@layout/normal_divider" />
 
-        <TableRow
-            android:id="@+id/tableRowOther"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/white">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_marginLeft="18dp"
-                android:layout_weight="85"
-                android:background="@android:color/white"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/txt_exceptions_throw"
-                    style="@style/roboto_medium_16dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/exceptions_throw"/>
-            </LinearLayout>
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/throwExceptions"
-                android:layout_width="wrap_content"
+            <TableRow
+                android:id="@+id/tableRowOther"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_weight="25"
-                android:paddingEnd="18dp" />
-        </TableRow>
+                android:background="@android:color/white">
 
-        <include layout="@layout/normal_divider" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_marginLeft="18dp"
+                    android:layout_weight="85"
+                    android:background="@android:color/white"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/txt_exceptions_throw"
+                        style="@style/roboto_medium_16dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/exceptions_throw"/>
+                </LinearLayout>
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/throwExceptions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="25"
+                    android:paddingEnd="18dp" />
+            </TableRow>
+
+            <include layout="@layout/normal_divider" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

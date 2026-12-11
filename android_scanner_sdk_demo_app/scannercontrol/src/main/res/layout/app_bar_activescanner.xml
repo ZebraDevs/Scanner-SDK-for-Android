@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="com.zebra.scannercontrol.app.activities.ActiveScannerActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -28,8 +28,10 @@
             app:tabMaxWidth="0dp"
             app:tabMode="fixed"
             app:tabTextAppearance="@style/AppTabTextAppearance"/>
-    </com.google.android.material.appbar.AppBarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
-    <include layout="@layout/content_activescanner" />
+    <include
+        android:id="@+id/content_active_scanner"
+        layout="@layout/content_activescanner"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

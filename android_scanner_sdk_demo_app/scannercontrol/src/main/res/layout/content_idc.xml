@@ -1,13 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-
     android:background="@color/light_gray"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.ImageActivity"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.ImageActivity"
     tools:showIn="@layout/app_bar_scan_speed_analytics">
 
     <LinearLayout
@@ -20,8 +19,6 @@
             android:layout_width="match_parent"
             android:layout_height="10dp"
             android:background="@color/light_gray" />
-
-
 
         <TableRow
             android:id="@+id/tbl_row_find_scanner"
@@ -42,7 +39,9 @@
                 android:layout_marginTop="18dp"
                 android:onClick="idcMode"
                 android:text="@string/test_idc"
-                android:textSize="24sp" />
+                android:textSize="24sp"
+                tools:ignore="UsingOnClickInXml" />
+
         </TableRow>
 
         <include layout="@layout/normal_divider" />
@@ -50,22 +49,22 @@
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@color/tbl_row_gray"
+            android:layout_gravity="center_vertical"
             android:layout_marginTop="14dp"
-            android:layout_gravity="center_vertical">
+            android:background="@color/tbl_row_gray">
 
             <CheckBox
+                android:id="@+id/checkBoxISO"
                 style="@style/roboto_regular_16dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/iso_file"
-                android:layout_marginLeft="12dp"
-                android:onClick="onCheckboxISOData"
+                android:layout_marginStart="12dp"
                 android:checked="true"
-                android:id="@+id/checkBoxISO"/>
+                android:onClick="onCheckboxISOData"
+                android:text="@string/iso_file"
+                tools:ignore="UsingOnClickInXml" />
 
         </TableRow>
-
 
         <include layout="@layout/normal_divider" />
 
@@ -76,13 +75,13 @@
             android:background="@android:color/white">
 
             <TextView
-                style="@style/roboto_regular_16dp"
                 android:id="@+id/barcodeDataIdc"
+                style="@style/roboto_regular_16dp"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text=""
+                android:layout_marginStart="18dp"
                 android:gravity="center_vertical"
-                android:layout_marginLeft="18dp" />
+                android:text="" />
 
         </TableRow>
 
@@ -95,13 +94,13 @@
             android:background="@android:color/white">
 
             <TextView
-                style="@style/roboto_regular_16dp"
                 android:id="@+id/barcodeTypeIdc"
+                style="@style/roboto_regular_16dp"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text=""
+                android:layout_marginStart="18dp"
                 android:gravity="center_vertical"
-                android:layout_marginLeft="18dp" />
+                android:text="" />
 
         </TableRow>
 
@@ -113,12 +112,11 @@
             android:layout_height="220dp"
             android:background="@android:color/white">
 
-
-            <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginLeft="@dimen/app_margin_left"
-                android:layout_marginRight="@dimen/app_margin_right">
+                android:layout_marginStart="@dimen/app_margin_left"
+                android:layout_marginEnd="@dimen/app_margin_right">
 
                 <ImageView
                     android:id="@+id/imgViewSnapiImage"
@@ -128,9 +126,6 @@
                     android:layout_alignParentTop="true"
                     android:background="@color/slowestDecodeImage_background"
                     app:srcCompat="@drawable/ic_no_camera" />
-
-
-
 
             </RelativeLayout>
 
@@ -145,19 +140,16 @@
             android:background="@android:color/white">
 
             <TextView
-                style="@style/roboto_regular_16dp"
                 android:id="@+id/txt_iso_data"
+                style="@style/roboto_regular_16dp"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text=""
+                android:layout_marginStart="18dp"
                 android:gravity="center_vertical"
                 android:inputType="textMultiLine"
-                android:layout_marginLeft="18dp" />
+                android:text="" />
 
         </TableRow>
-
-
-
 
 
     </LinearLayout>

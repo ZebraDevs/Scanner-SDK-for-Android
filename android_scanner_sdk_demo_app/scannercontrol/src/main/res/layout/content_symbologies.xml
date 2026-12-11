@@ -1,13 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-
     android:background="@color/light_gray"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.SymbologiesActivity"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.SymbologiesActivity"
     tools:showIn="@layout/app_bar_symbologies">
 
     <LinearLayout
@@ -19,20 +18,21 @@
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:background="@color/tbl_row_gray"
+            android:layout_gravity="center_vertical"
             android:layout_marginTop="14dp"
-            android:layout_gravity="center_vertical">
+            android:background="@color/tbl_row_gray">
 
             <CheckBox
+                android:id="@+id/checkBoxPermanant"
                 style="@style/roboto_regular_16dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/persist_settings"
                 android:layout_marginLeft="12dp"
-                android:id="@+id/checkBoxPermanant"/>
+                android:text="@string/persist_settings" />
 
         </TableRow>
 
+        <include layout="@layout/normal_divider" />
 
         <TableRow
             android:id="@+id/tbl_row_upca"
@@ -54,7 +54,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/upcA"
@@ -88,7 +88,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/upcE"
                 android:tag="UPC-E"
@@ -120,7 +120,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/upcE1"
                 android:tag="UPC-E1"
@@ -153,7 +153,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/ean8"
                 android:tag="EAN-8/JAN8"
@@ -185,7 +185,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/ean13"
                 android:tag="EAN-13/JAN13"
@@ -218,7 +218,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/bookland"
                 android:tag="Bookland EAN"
@@ -251,7 +251,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/code128"
                 android:tag="Code 128"
@@ -283,7 +283,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/ean128"
                 android:tag="GS1-128"
@@ -316,7 +316,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/code39"
                 android:tag="Code 39"
@@ -348,7 +348,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/code93"
                 android:tag="Code 93"
@@ -380,7 +380,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/code11"
                 android:tag="Code 11"
@@ -412,7 +412,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/interleaved"
                 android:tag="Interleaved 2 of 5"
@@ -445,7 +445,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/discrete"
                 android:tag="Discrete 2 of 5"
@@ -478,7 +478,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/chinese"
                 android:tag="Chinese 2 of 5"
@@ -510,7 +510,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/codabar"
                 android:tag="Codabar"
@@ -542,7 +542,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/msi"
                 android:tag="MSI"
@@ -575,7 +575,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/code32"
                 android:tag="Code 32"
@@ -607,7 +607,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/dataMatrix"
                 android:tag="Data Matrix"
@@ -640,7 +640,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/pdf"
                 android:tag="PDF417"
@@ -672,7 +672,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/isbn"
                 android:tag="ISBN"
@@ -704,7 +704,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/ucc_coupon_extended"
                 android:tag="UCC Coupon Extended Code"
@@ -736,7 +736,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/issn_ean"
                 android:tag="ISSN EAN"
@@ -768,7 +768,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/isbt_128"
                 android:tag="ISBT 128"
@@ -800,7 +800,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/triopticCode39"
                 android:tag="Trioptic Code 39"
@@ -832,7 +832,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/matrix2o5"
                 android:tag="Matrix 2 of 5"
@@ -845,36 +845,38 @@
 
         <include layout="@layout/normal_divider" />
 
-
         <TableRow
-        android:id="@+id/tbl_row_k3of5"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="@android:color/white">
+            android:id="@+id/tbl_row_k3of5"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="@android:color/white">
 
-        <TextView
-            android:id="@+id/korean3o5Title"
-            style="@style/roboto_medium_16dp"
-            android:layout_height="match_parent"
-            android:gravity="center|left"
-            android:layout_weight="0"
-            android:text="@string/k3of5"
-            android:layout_marginLeft="@dimen/app_margin_left" />
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/transparent"
-            android:orientation="vertical"></LinearLayout>
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/korean3o5"
-            android:tag="Korean 3 of 5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:layout_weight="0"/>
-    </TableRow>
+            <TextView
+                android:id="@+id/korean3o5Title"
+                style="@style/roboto_medium_16dp"
+                android:layout_height="match_parent"
+                android:gravity="center|left"
+                android:layout_weight="0"
+                android:text="@string/k3of5"
+                android:layout_marginLeft="@dimen/app_margin_left" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:orientation="vertical" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/korean3o5"
+                android:tag="Korean 3 of 5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginRight="@dimen/app_margin_right"
+                android:layout_weight="0" />
+
+        </TableRow>
 
         <include layout="@layout/normal_divider" />
 
@@ -897,7 +899,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/gs1DataBar14"
                 android:tag="GS1 DataBar-14"
@@ -929,7 +931,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/gs1DatabarLimited"
                 android:tag="GS1 DataBar Limited"
@@ -961,7 +963,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/gs1DatabarExpanded"
                 android:tag="GS1 DataBar Expanded"
@@ -994,7 +996,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/micropdf417"
                 android:tag="MicroPDF417"
@@ -1026,7 +1028,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/maxicode"
                 android:tag="Maxicode"
@@ -1059,7 +1061,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/qrCode"
                 android:tag="QR Code"
@@ -1092,7 +1094,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/microQRCode"
                 android:tag="MicroQR"
@@ -1125,7 +1127,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/aztec"
                 android:tag="Aztec"
@@ -1157,7 +1159,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/hanXinCode"
                 android:tag="Han Xin Code"
@@ -1190,7 +1192,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/aupost"
                 android:tag="Australian Post"
@@ -1223,7 +1225,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/us_planet"
                 android:tag="US PLANET"
@@ -1256,7 +1258,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/us_postnet"
                 android:tag="US POSTNET"
@@ -1289,7 +1291,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/kixCode"
                 android:tag="Netherlands KIX"
@@ -1321,7 +1323,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/usps4CB"
                 android:tag="USPS 4CB"
@@ -1353,7 +1355,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/uk_postal"
                 android:tag="UK Postal"
@@ -1385,7 +1387,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/japanPostal"
                 android:tag="Japan Post"
@@ -1417,7 +1419,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:orientation="vertical"></LinearLayout>
+                android:orientation="vertical" />
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/fics"
                 android:tag="UPU FICS"

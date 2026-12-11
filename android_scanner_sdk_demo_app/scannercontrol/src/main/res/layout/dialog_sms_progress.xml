@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="match_parent"
-    android:layout_marginLeft="@dimen/app_margin_left"
-    android:layout_marginRight="@dimen/app_margin_right"
-    android:layout_marginTop="@dimen/app_margin_right"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <TextView
-        style="@style/roboto_medium_20dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/app_margin_right"
-        android:text="@string/updating_configurations"/>
-    <ProgressBar
-        android:layout_marginLeft="@dimen/app_margin_left"
-        android:layout_marginRight="@dimen/app_margin_right"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="30dp"
-        android:id="@+id/progressBar" />
-    <TextView
-        style="@style/roboto_regular_16dp_blue"
-        android:id="@+id/txt_percentage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/app_margin_left"
-        android:text="41%"/>
 
-</LinearLayout>
+    <LinearLayout
+        android:layout_margin="@dimen/app_default_margin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/roboto_medium_20dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/app_margin_right"
+            android:text="@string/updating_configurations" />
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:id="@+id/progressBar"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:layout_marginStart="@dimen/app_margin_left"
+            android:layout_marginEnd="@dimen/app_margin_right" />
+
+        <TextView
+            android:id="@+id/txt_percentage"
+            style="@style/roboto_regular_16dp_blue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/app_margin_left"
+            android:text="41%" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

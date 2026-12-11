@@ -17,10 +17,10 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.ACTION_MANAGE_OVERLAY_PERMISSION" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
 
     <permission android:name="com.zebra.scannercontrol.SERVICE_LAUNCH_PERMISSION"
         android:description="@string/perm_desc_service_launch_permission"
@@ -33,41 +33,42 @@
         android:protectionLevel="normal" />
 
     <application
-        android:name=".application.Application"
+        android:name=".core.AppStateManager"
         android:allowBackup="true"
+        android:enableOnBackInvokedCallback="false"
         android:fullBackupContent="@xml/backup_descriptor"
         android:icon="@mipmap/app_icon"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/AppTheme"
+        android:intentMatchingFlags="enforceIntentFilter"
+        tools:targetApi="36">
 
-        <receiver android:name=".receivers.SMSBroadcastReceiver"
+        <service
+            android:name=".service.VirtualTetherAlarmService"
             android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.zebra.scannercontrol.app.RECEIVER" />
-            </intent-filter>
-        </receiver>
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
 
         <activity
-            android:name=".activities.VirtualTetherSettings"
+            android:name=".ui.activities.VirtualTetherSettingsActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity> <!-- Allows Android v10 to use legacy storage -->
         <activity
-            android:name=".activities.HomeActivity"
+            android:name=".ui.activities.HomeActivity"
             android:configChanges="orientation|screenSize"
             android:launchMode="singleTask"
             android:theme="@style/AppThemeLight.NoActionBar">
         </activity>
         <activity
-            android:name=".activities.SplashScreenActivity"
+            android:name=".ui.activities.SplashScreenActivity"
             android:label="@string/title_activity_home"
             android:exported = "true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen">
@@ -77,49 +78,44 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activities.AboutActivity"
+            android:name=".ui.activities.AboutActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_about"
-            android:parentActivityName=".activities.HomeActivity" />
+            android:parentActivityName=".ui.activities.HomeActivity" />
         <activity
-            android:name=".activities.ScannersActivity"
+            android:name=".ui.activities.ScannersActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_scanners"
             android:launchMode="singleTask"
-            android:parentActivityName=".activities.HomeActivity">
+            android:parentActivityName=".ui.activities.HomeActivity">
         </activity>
         <activity
-            android:name=".activities.BeaconActivity"
-            android:configChanges="orientation|screenSize"
-            android:label="@string/title_activity_beacon"
-            android:launchMode="singleTask"
-            android:parentActivityName=".activities.HomeActivity">
-        </activity>
-        <activity
-            android:name=".activities.ConnectionHelpActivity2"
+            android:name=".ui.activities.ConnectionHelpActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_scanner_configurations"
-            android:parentActivityName=".activities.HomeActivity" />
+            android:parentActivityName=".ui.activities.HomeActivity" />
         <activity
-            android:name=".activities.SettingsActivity"
+            android:name=".ui.activities.SettingsActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_settings"
-            android:parentActivityName=".activities.HomeActivity" />
+            android:parentActivityName=".ui.activities.HomeActivity" />
         <activity
-            android:name=".activities.NotificationsActivity"
+            android:name=".ui.activities.NotificationsActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_notifications"
-            android:parentActivityName=".activities.SettingsActivity" />
+            android:parentActivityName=".ui.activities.SettingsActivity" />
         <activity
-            android:name=".activities.BaseActivity"
+            android:name=".ui.activities.BaseActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_base">
         </activity>
 
         <receiver
-            android:name=".receivers.NotificationsReceiver"
+            android:name=".service.receivers.NotificationsReceiver"
             android:enabled="true"
-            android:exported="true">
+            android:exported="true"
+            android:intentMatchingFlags="none"
+            tools:targetApi="36">
             <intent-filter>
                 <!-- Actions to be handled should be registered here -->
                 <action android:name="com.zebra.scannercontrol.connected" />
@@ -133,7 +129,7 @@
         </receiver>
 
         <activity
-            android:name=".activities.ActiveScannerActivity"
+            android:name=".ui.activities.ActiveScannerActivity"
             android:exported = "true"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
@@ -147,202 +143,212 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activities.BeeperActionsActivity"
+            android:name=".ui.activities.BeeperActionsActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.AssertActivity"
+            android:name=".ui.activities.AssertActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.LEDActivity"
+            android:name=".ui.activities.LEDActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.SymbologiesActivity"
+            android:name=".ui.activities.SymbologiesActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.BeeperSettingsActivity"
+            android:name=".ui.activities.BeeperSettingsActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity">
+            android:parentActivityName=".ui.activities.ActiveScannerActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.AvailableScannerActivity"
+            android:name=".ui.activities.AvailableScannerActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_available_scanner"
-            android:parentActivityName=".activities.ScannersActivity">
+            android:parentActivityName=".ui.activities.ScannersActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ScannersActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ScannersActivity" />
         </activity>
         <activity
-            android:name=".activities.VibrationFeedback"
+            android:name=".ui.activities.VibrationFeedbackActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.BatteryStatistics"
+            android:name=".ui.activities.BatteryStatistics"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.UpdateFirmware"
+            android:name=".ui.activities.UpdateFirmwareActivity"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.ExecuteSmsActivity"
+            android:name=".ui.activities.UpdateConfigurationActivity"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.SupportedScanners"
+            android:name=".ui.activities.ExecuteSmsActivity"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
+            android:label="@string/title_activity_active_scanner"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
+            android:theme="@style/AppTheme.NoActionBar">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
+        </activity>
+        <activity
+            android:name=".ui.activities.SupportedScannersActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_supported_scanners"
-            android:parentActivityName=".activities.ConnectionHelpActivity2">
+            android:parentActivityName=".ui.activities.ConnectionHelpActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".activities.ConnectionHelpActivity2" />
+                android:value=".ui.activities.ConnectionHelpActivity" />
         </activity>
         <activity
-            android:name=".activities.PairingInstructionsAll"
+            android:name=".ui.activities.PairingInstructionsAllActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_pairing_instructions_all"
-            android:parentActivityName=".activities.ConnectionHelpActivity2">
+            android:parentActivityName=".ui.activities.ConnectionHelpActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".activities.ConnectionHelpActivity2" />
+                android:value=".ui.activities.ConnectionHelpActivity" />
         </activity>
         <activity
-            android:name=".activities.PairingInstructionsRFD8500"
+            android:name=".ui.activities.PairingInstructionsRFD8500Activity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_pairing_instructions_rfd8500"
-            android:parentActivityName=".activities.ConnectionHelpActivity2">
+            android:parentActivityName=".ui.activities.ConnectionHelpActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".activities.ConnectionHelpActivity2" />
+                android:value=".ui.activities.ConnectionHelpActivity" />
         </activity>
         <activity
-            android:name=".activities.FindCabledScanner"
+            android:name=".ui.activities.FindCabledScannerActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_find_cabled_scanner"
-            android:parentActivityName=".activities.HomeActivity">
+            android:parentActivityName=".ui.activities.HomeActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.HomeActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.HomeActivity" />
         </activity>
         <activity
-            android:name=".activities.SampleBarcodes"
+            android:name=".ui.activities.SampleBarcodesActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.SsaSetSymbologyActivity"
+            android:name=".ui.activities.SsaSetSymbologyActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
             android:noHistory="true"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.ScanSpeedAnalyticsActivity"
+            android:name=".ui.activities.ScanSpeedAnalyticsActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.ImageActivity"
+            android:name=".ui.activities.ImageActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.IntelligentImageCaptureActivity"
+            android:name=".ui.activities.IntelligentImageCaptureActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.ScaleActivity"
+            android:name=".ui.activities.ScaleActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_active_scanner"
-            android:parentActivityName=".activities.ActiveScannerActivity"
+            android:parentActivityName=".ui.activities.ActiveScannerActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.zebra.scannercontrol.app.activities.ActiveScannerActivity" />
+                android:value="com.zebra.scannercontrol.app.ui.activities.ActiveScannerActivity" />
         </activity>
         <activity
-            android:name=".activities.DecodeImageActivity"
+            android:name=".ui.activities.DecodeImageActivity"
             android:configChanges="orientation|screenSize"
             android:theme="@style/AppTheme.NoActionBar" />
     </application>

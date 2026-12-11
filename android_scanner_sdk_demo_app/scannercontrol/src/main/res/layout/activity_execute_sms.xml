@@ -11,6 +11,7 @@
     tools:openDrawer="start">
 
     <include
+        android:id="@+id/app_bar"
         layout="@layout/app_bar_execute_sms"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

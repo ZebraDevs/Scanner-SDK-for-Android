@@ -66,20 +66,25 @@
         <item>750</item>
     </string-array>
 
+    <!--Permission Required Dialog-->
+    <string name="settings_title">Permission required</string>
+    <string name="settings_message">Some permissions are need to be allowed to use this app without any problems.</string>
+    <string name="settings_action">Settings</string>
+
+
     <string name="menu_item_device_disconnect">Disconnect Scanner</string>
     <string name="menu_item_device_pair">Pair Bluetooth Scanner</string>
     <string name="title_activity_about">App Overview</string>
     <string name="version">Version</string>
-    <string name="version_info">Zebra Scanner Control Application v1.0\n\n©2025 Zebra Technologies Corp. and/or its affiliates.  All rights reserved.\n</string>
+    <string name="version_info">Zebra Scanner Control Application v1.0\n\n©2026 Zebra Technologies Corp. and/or its affiliates.  All rights reserved.\n</string>
+    <string name="about_screen_text">%1$s Application v%2$s\n\nSDK version %3$s\n\n© 2026 Zebra Technologies Corp. and/or its affiliates.  All rights reserved.</string>
     <string name="title_activity_scanners">Available Device List</string>
-    <string name="title_activity_beacon">Zebra Beacons</string>
     <string name="bt_scanners_not_found">BT scanners not found</string>
     <string name="bt_no_scanners">No scanner found.</string>
 
     <string name="menu_firmware_help">Firmware update help</string>
     <string name="menu_virtual_tether_help">Virtual Tether help</string>
     <string name="menu_add_scanner">Refresh device list</string>
-    <string name="menu_beacon_filter">Beacon Filter</string>
     <string name="menu_get_pairing_barcode">Get Pairing Barcode</string>
     <string name="menu_refresh_scanners">Refresh</string>
     <string name="title_activity_scanner_configurations">Connection Help</string>
@@ -184,6 +189,7 @@
     <string name="no_barcode">No barcode received</string>
     <string name="connection">CONNECTION</string>
     <string name="auto_reconnection">Reconnect to Scanner</string>
+    <string name="auto_reconnect">Auto Reconnect</string>
     <string name="beeper">Beeper</string>
     <string name="scanning_control">Scanning</string>
     <string name="content_desc">Indicating Navigation</string>
@@ -216,6 +222,9 @@
     <string name="info_top">Scan the bar code below to pair your cordless scanner to this tablet/phone</string>
     <string name="info_bottom">This on-screen bar code replaces the need for a paper pairing bar code.</string>
     <string name="clearList">CLEAR LIST</string>
+    <string name="barcodes_scanned_count_default">Barcodes Scanned: 0</string>
+    <string name="barcodes_scanned_count">Barcodes Scanned: %1$d</string>
+    <string name="barcode_characters_count"> Characters = %1$d</string>
     <string name="scale">Scale</string>
     <string name="title_activity_scanner_list">ScannerListActivity</string>
     <string name="title_activity_connection_help">Connection Help</string>
@@ -234,7 +243,7 @@
     <string name="instruction_snapi">Attach your cabled scanner to your device and scan the barcode to connect with this app.</string>
     <string name="instruction_snapi_unplug">If your USB scanner is already connected with the device, please unplug it and then replug it.</string>
     <string name="instruction_bt_reconnect">To connect with Bluetooth kindly close and reopen the app.</string>
-    <string name="instruction">Scan barcode to pair your cordless scanner to this app.</string>
+    <string name="instruction">Scan this barcode to pair your scanner</string>
     <string name="pick_list_mode">Picklist Mode</string>
     <string name="stop_bluetooth_scanner_discovery">Stop Bluetooth Scanner Discovery</string>
     <string name="scanning">Scanning Control</string>
@@ -367,6 +376,12 @@
     <string name="change_path">Incorrect Plug-in File Path</string>
     <string name="change_path_plugin_msg_1"><![CDATA[Do not select the firmware file from default shortcut directory folders such as Downloads, Documents, Musics, etc.. Select the relevant folder from Device Internal Storage.]]></string>
     <string name="change_path_plugin_msg_2">ex:If the file located in Downloads Folder. \n<b>Correct:</b> (<i>Device Internal Storage > Download > File</i>) \n<b>Wrong:</b> (<i>Downloads(Shortcut) > File</i>)</string>
+
+    <string name="config_change_path">Incorrect Config File Path</string>
+    <string name="config_change_path_plugin_msg_1"><![CDATA[Do not select the config file from default shortcut directory folders such as Downloads, Documents, Musics, etc.. Select the relevant folder from Device Internal Storage.]]></string>
+    <string name="config_change_path_plugin_msg_2">ex:If the file located in Downloads Folder. \n<b>Correct:</b> (<i>Device Internal Storage > Download > File</i>) \n<b>Wrong:</b> (<i>Downloads(Shortcut) > File</i>)</string>
+
+
     <string name="firmware_not_support_ssa">This scanner does not have Scan Speed Analytics capabilities</string>
     <string name="com_protocol_not_support_ssa">Scan Speed Analytics is not supported in this communication protocol</string>
     <string name="firmware_not_support_ssa_msg_1"><![CDATA[Update Scanner to a firmware which supports Scan Speed Analytics.]]></string>
@@ -379,6 +394,17 @@
     <string name="fw_update_process_msg_2">Start the firmware update by clicking the \"Update Firmware\" button:</string>
     <string name="fw_update_process_msg_2_1">Note: Do not select the firmware file from default shortcut directory folders such as Downloads, Documents, Musics, etc.. Select the relevant folder from Device Internal Storage.</string>
     <string name="fw_update_process_msg_3">Select the copied firmware by clicking the \"Select Firmware\" button:</string>
+
+    <string name="config_update_process">Config Update Process Help</string>
+    <string name="config_update_process_msg_1">Copy the correct 123Scan config file for your scanner to your device:</string>
+    <string name="config_update_process_msg_1_1">1. Load 123Scan onto a Windows computer from:</string>
+    <string name="config_update_process_url">www.Zebra.com/123Scan</string>
+    <string name="config_update_process_msg_1_2">2. From your Windows PC with 123Scan, create config file based on your scanner</string>
+    <string name="config_update_process_msg_1_3"><![CDATA[3. Put a copy of the config file into your device\'s download folder (Device Storage > Download)]]></string>
+    <string name="config_update_process_msg_2">Start the config update by clicking the \"Update Configuration File\" button:</string>
+    <string name="config_update_process_msg_2_1">Note: Do not select the config file from default shortcut directory folders such as Downloads, Documents, Musics, etc.. Select the relevant folder from Device Internal Storage.</string>
+    <string name="config_update_process_msg_3">Select the copied config file by clicking the \"Select Configuration File\" button:</string>
+
     <string name="close">CLOSE</string>
     <string name="updating_firmware">Updating Firmware</string>
     <string name="updating_configurations">Updating configurations</string>
@@ -422,6 +448,7 @@
     <string name="supported_scanners_ds2278">•         \tDS2278</string>
     <string name="supported_scanners_cs6080">•         \tCS6080</string>
     <string name="supported_scanners_rs5100">•         \tRS5100</string>
+    <string name="supported_scanners_ds8288">•         \tDS8288</string>
     <string name="supported_scanners_mp6000">•         \tMP6000</string>
     <string name="supported_scanners_mp7000">•         \tMP7000</string>
     <string name="supported_scanners_mx101">•         \tMP6/7000 and MX101</string>
@@ -461,6 +488,8 @@
     <string name="sample_barcodes">Sample Barcodes for Scanning</string>
     <string name="title_activity_sample_barcodes">SampleBarcodes</string>
     <string name="sample_barcodes_instructions">Scan a sample barcode from the list below, or scan your own barcode.</string>
+    <string name="video_not_supported_title">Video not supported</string>
+    <string name="video_not_supported_bluetooth_message">Video feature not supported in bluetooth scanners.</string>
     <string name="upc">UPC:</string>
     <string name="gs1_data_bar_stacked">GS1 - DataBar Stacked</string>
     <string name="multiple_plug_in_files_msg_1">Multiple Plug-in files found in Download folder. Please keep only one Plug-in file and try again.</string>
@@ -560,11 +589,6 @@
     <string name="add_btn_text">Add</string>
     <string name="friendly_name_description_text">Please enter customized friendly name</string>
     <string name="enter_friendly_name">Please enter a friendly name</string>
-    <string name="overlay_instruction">This app requires Display over other apps Permission to handle the intent mechanism in order to provide automatic sms package execution.</string>
-    <string name="overlay_instruction2">How to Enable Display over other apps?</string>
-    <string name="overlay_instruction_item1">* Click Continue and it will redirect to Settings</string>
-    <string name="overlay_instruction_item2">* Now select Scanner Control App and Enable Allow display over other apps</string>
-    <string name="overlay_instruction_item3">* Now Press Back twice to continue with Scanner Control App.</string>
     <string name="update_failed_unknown_error">Update failed unknown error</string>
 
     <!--  Enable Classic Discoverable  -->
@@ -572,34 +596,24 @@
     <string name="connect_btn_text">Connect</string>
     <string name="classic_discoverable_text">SSI BT Classic (Discoverable)</string>
     <string name="classic_discoverable_heading">Please <b><u>Scan the barcode</u></b> to enable the discoverable mode &amp; Try to connect again.</string>
-
-    <!-- Beacon Filters-->
-    <string name="beacon_filters">BEACON FILTERS</string>
-    <string name="model_number">Model Number</string>
-    <string name="serial_number">Serial Number</string>
-    <string name="company_id">Company ID</string>
-    <string name="beacon_code">Beacon Code</string>
-    <string name="rssi_power_reference">RSSI Power Reference</string>
-    <string name="product_release_name">Product Release Name</string>
-    <string name="configuration_file_name">Configuration File Name</string>
-    <string name="battery">Battery</string>
-    <string name="percentage_0">0%</string>
-    <string name="percentage_100">100%</string>
-    <string name="d_o_m">D.O.M</string>
-    <string name="dd_mm_yy">DD-MM-YY</string>
-    <string name="in_motion">In Motion</string>
-    <string name="in_cradle">In Cradle</string>
-    <string name="battery_charge_status">Battery Charge Status</string>
-    <string name="virtual_tether_alarm_check">Virtual Tether Alarm</string>
-    <string name="reset_filter">Reset Filter</string>
-    <string name="apply_filter">Apply Filter</string>
     <string name="connected">Connected</string>
-    <string name="btn_txt_beep">BEEP</string>
-    <string name="btn_txt_led">LED</string>
     <string name="txt_dismiss">Dismiss</string>
     <string name="txt_retry_bt">Retry BT</string>
     <string name="com_protocol_snapi">Com Protocol = SNAPI</string>
     <string name="message_denied">The app now functions only with USB scanners due to denied Bluetooth permissions.\n\nSelect “Retry BT” to enable Bluetooth or click “Dismiss” to continue with USB.</string>
     <string name="bluetooth_turned_off_title">Bluetooth Turned Off</string>
     <string name="remove_popup_pair_request_ble">Remove BLE Pairing Request</string>
+    <string name="update_configuration">Update Configuration</string>
+    <string name="select_config_file">Select Config File</string>
+    <string name="update_config_file">Update Configurations</string>
+    <string name="configuration_update">Configuration Update</string>
+    <string name="config_updated">✓ Configurations Updated</string>
+    <string name="bmp">BMP</string>
+    <string name="tiff">TIFF</string>
+    <string name="jpg">JPG</string>
+    <string name="set_image_type">Set Image Type</string>
+    <string name="off">Off</string>
+    <string name="on">On</string>
+    <string name="stc_barcode">STC BARCODE</string>
+    <string name="barcode_type_text">Barcode Type:</string>
 </resources>

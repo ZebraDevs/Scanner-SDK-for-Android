@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="com.zebra.scannercontrol.app.activities.ImageActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.ImageActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -28,6 +28,8 @@
             app:popupTheme="@style/AppTheme.PopupOverlay" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <include layout="@layout/content_image" />
+    <include
+        android:id="@+id/content_image"
+        layout="@layout/content_image" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

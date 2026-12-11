@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +8,7 @@
 
     android:orientation="vertical"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.SsaSetSymbologyActivity"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.SsaSetSymbologyActivity"
     tools:showIn="@layout/app_bar_ssa_set_symbology">
 
     <TextView
