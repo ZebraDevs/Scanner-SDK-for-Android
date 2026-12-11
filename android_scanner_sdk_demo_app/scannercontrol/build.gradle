@@ -1,24 +1,21 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 35
+    compileSdkVersion 36
     defaultConfig {
         applicationId "com.zebra.scannercontrol.app"
         minSdkVersion 21
         multiDexEnabled true
-        targetSdkVersion 35
-        versionCode 176
-        versionName "2.6.29.0"
+        targetSdkVersion 36
+        versionCode 185
+        versionName "2.7.7.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         if (project.hasProperty('ADD_BUILD_TO_VERSION')) {
             versionName = versionName.substring(0,versionName.lastIndexOf(".") + 1) + (System.getenv("BUILD_NUMBER") ?: "0")
         }
         vectorDrawables.useSupportLibrary = true
         archivesBaseName = "scanner_control_app_v$versionName"
 
-        compileOptions {
-            sourceCompatibility JavaVersion.VERSION_1_8
-            targetCompatibility JavaVersion.VERSION_1_8
-        }
     }
 
     signingConfigs {
@@ -46,7 +43,14 @@ android {
         // will be marked as failed, and Jenkins won't analyse the Lint output
         abortOnError false
     }
+    buildFeatures {
+        viewBinding true
+    }
     namespace 'com.zebra.scannercontrol.app'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
 
 }
 
@@ -57,7 +61,7 @@ repositories {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(':BarcodeScannerLibrary')
-    androidTestImplementation 'androidx.annotation:annotation:1.9.1'
+    androidTestImplementation 'androidx.annotation:annotation:1.8.1'
     androidTestImplementation 'androidx.test:runner:1.6.2'
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
@@ -67,6 +71,8 @@ dependencies {
     implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.google.code.gson:gson:2.10.1'
+    implementation "androidx.lifecycle:lifecycle-livedata:2.5.1"
     implementation "androidx.lifecycle:lifecycle-process:2.5.1"
+    implementation "androidx.lifecycle:lifecycle-viewmodel:2.5.1"
     implementation "androidx.work:work-runtime:2.10.0"
 }

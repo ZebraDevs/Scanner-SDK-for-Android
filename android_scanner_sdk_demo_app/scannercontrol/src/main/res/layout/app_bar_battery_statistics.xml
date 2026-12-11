@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="com.zebra.scannercontrol.app.activities.BatteryStatistics">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.BatteryStatistics">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -27,6 +27,8 @@
             app:popupTheme="@style/AppTheme.PopupOverlay" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <include layout="@layout/content_battery_statistics" />
+    <include
+        android:id="@+id/content_battery_statistics"
+        layout="@layout/content_battery_statistics" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

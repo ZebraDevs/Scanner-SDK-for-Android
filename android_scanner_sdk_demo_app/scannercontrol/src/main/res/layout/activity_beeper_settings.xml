@@ -4,13 +4,13 @@
     android:layout_height="match_parent"
     android:background="@color/light_gray"
     android:orientation="vertical"
-    tools:context="com.zebra.scannercontrol.app.activities.BeeperSettingsActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.BeeperSettingsActivity">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginBottom="5dp"
-        android:layout_marginLeft="10dp"
+        android:layout_marginStart="10dp"
         android:layout_weight="8"
         android:gravity="bottom"
         android:text="@string/beeper_volume" />
@@ -22,6 +22,7 @@
         android:layout_weight="13"
         android:background="@android:color/white"
         android:clickable="true"
+        android:focusable="true"
         android:checkMark="?android:attr/listChoiceIndicatorMultiple"
         style="@style/style_bold_font"
         android:gravity="center_vertical"
@@ -36,6 +37,7 @@
         android:layout_weight="13"
         android:background="@android:color/white"
         android:clickable="true"
+        android:focusable="true"
         android:checkMark="?android:attr/listChoiceIndicatorMultiple"
         style="@style/style_bold_font"
         android:gravity="center_vertical"
@@ -50,6 +52,7 @@
         android:layout_weight="13"
         android:background="@android:color/white"
         android:clickable="true"
+        android:focusable="true"
         android:checkMark="?android:attr/listChoiceIndicatorMultiple"
         style="@style/style_bold_font"
         android:gravity="center_vertical"
@@ -59,7 +62,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginBottom="5dp"
-        android:layout_marginLeft="10dp"
+        android:layout_marginStart="10dp"
         android:layout_weight="8"
         android:gravity="bottom"
         android:text="@string/beeper_frequency" />
@@ -72,6 +75,7 @@
         android:layout_weight="13"
         android:background="@android:color/white"
         android:clickable="true"
+        android:focusable="true"
         android:checkMark="?android:attr/listChoiceIndicatorMultiple"
         style="@style/style_bold_font"
         android:gravity="center_vertical"
@@ -86,6 +90,7 @@
         android:layout_weight="13"
         android:background="@android:color/white"
         android:clickable="true"
+        android:focusable="true"
         android:checkMark="?android:attr/listChoiceIndicatorMultiple"
         style="@style/style_bold_font"
         android:gravity="center_vertical"
@@ -103,6 +108,7 @@
         style="@style/style_bold_font"
         android:gravity="center_vertical"
         android:clickable="true"
+        android:focusable="true"
         android:text="@string/high" />
 
     <View

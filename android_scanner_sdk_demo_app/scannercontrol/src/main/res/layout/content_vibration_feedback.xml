@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,16 +8,16 @@
 
     android:orientation="vertical"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.VibrationFeedback"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.VibrationFeedbackActivity"
     tools:showIn="@layout/app_bar_vibration_feedback">
     <TextView
         android:id="@+id/txt_no_pager_motor"
         style="@style/roboto_regular_16dp"
         android:layout_width="wrap_content"
-        android:background="@android:color/transparent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/app_margin_left"
         android:layout_marginTop="@dimen/app_margin_left"
+        android:background="@android:color/transparent"
         android:text="@string/no_pager_motor" />
     <ScrollView
         android:layout_width="match_parent"
@@ -61,7 +62,6 @@
                     <!--android:layout_height="wrap_content"-->
                     <!--android:text="@string/on_off"/>-->
                 </LinearLayout>
-
                 <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/switch_vibration"
                     android:layout_width="wrap_content"
@@ -91,11 +91,11 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:orientation="vertical"></LinearLayout>
+                    android:orientation="vertical" />
 
             </TableRow>
 
-            <com.zebra.scannercontrol.app.helpers.ZNumberPicker
+            <com.zebra.scannercontrol.app.helpers.ui.ZNumberPicker
                 android:id="@+id/vibration_duration_picker"
                 style="@style/roboto_medium_16dp"
                 android:layout_width="match_parent"

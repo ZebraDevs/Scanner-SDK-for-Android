@@ -9,6 +9,7 @@
     tools:openDrawer="start">
 
     <include
+        android:id="@+id/app_bar"
         layout="@layout/app_bar_ssa_set_symbology"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -20,9 +21,6 @@
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/nav_header_home"
-        app:menu="@menu/activity_home_drawer">
-
-
-    </com.google.android.material.navigation.NavigationView>
+        app:menu="@menu/activity_home_drawer" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

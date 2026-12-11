@@ -5,7 +5,7 @@
     android:background="@color/light_gray"
     android:orientation="vertical"
     android:id="@+id/linear_available_scanner"
-    tools:context="com.zebra.scannercontrol.app.activities.AvailableScannerActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.AvailableScannerActivity">
 
     <Button
         android:id="@+id/connectButton"
@@ -46,8 +46,8 @@
             android:layout_width="0dp"
             android:layout_weight="50"
             android:layout_height="match_parent"
-            android:gravity="right|center_vertical"
-            android:layout_marginRight="10dp"
+            android:gravity="end|center_vertical"
+            android:layout_marginEnd="10dp"
             android:singleLine="true"
             android:ellipsize="end" />
     </TableRow>
@@ -72,8 +72,8 @@
             android:layout_width="0dp"
             android:layout_weight="70"
             android:layout_height="match_parent"
-            android:gravity="right|center_vertical"
-            android:layout_marginRight="10dp"
+            android:gravity="end|center_vertical"
+            android:layout_marginEnd="10dp"
             android:singleLine="true"
             android:ellipsize="end" />
     </TableRow>

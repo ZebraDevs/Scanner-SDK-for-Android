@@ -5,76 +5,76 @@
     android:background="@color/colorPrimary"
     android:orientation="vertical"
     android:id="@+id/linear_about"
-    tools:context="com.zebra.scannercontrol.app.activities.AboutActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.AboutActivity">
     <ScrollView
-            android:background="@color/white"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <LinearLayout
-                android:padding="18dp"
-                android:layout_width="match_parent"
+            android:padding="18dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginBottom="20dp"
+                android:text="@string/launch_instruction" />
+            <TextView
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/launch_instruction2" />
 
             <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
-                    android:text="@string/launch_instruction" />
-            <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/launch_instruction2" />
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:layout_marginStart="10dp"
+                android:text="@string/launch_instruction_item_1" />
 
             <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:layout_marginLeft="10dp"
-                    android:text="@string/launch_instruction_item_1" />
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:layout_marginStart="10dp"
+                android:text="@string/launch_instruction_item_2" />
 
             <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:layout_marginLeft="10dp"
-                    android:text="@string/launch_instruction_item_2" />
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:layout_marginStart="10dp"
+                android:text="@string/launch_instruction_item_3" />
 
             <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
-                    android:layout_marginLeft="10dp"
-                    android:text="@string/launch_instruction_item_3" />
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:text="@string/launch_instruction_remaining" />
 
             <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
-                    android:text="@string/launch_instruction_remaining" />
+                style="@style/roboto_regular_15dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="40dp"
+                android:text="@string/launch_instruction_remaining_2" />
 
             <TextView
-                    style="@style/roboto_regular_15dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="40dp"
-                    android:text="@string/launch_instruction_remaining_2" />
-
-            <TextView
-                    android:id="@+id/about"
-                    style="@style/roboto_regular_12dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/version_info" />
+                android:id="@+id/about"
+                style="@style/roboto_regular_12dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/version_info" />
 
         </LinearLayout>
     </ScrollView>

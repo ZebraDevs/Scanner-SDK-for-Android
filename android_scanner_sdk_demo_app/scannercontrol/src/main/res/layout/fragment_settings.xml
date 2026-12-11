@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/colorPrimary"
     android:orientation="vertical"
-    tools:context=".fragments.SettingsFragment">
+    tools:context=".ui.fragments.SettingsFragment">
     <View
         android:layout_width="match_parent"
         android:layout_height="10dp"
@@ -28,12 +28,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/white"
-                android:onClick="loadBeeperActions">
+                android:onClick="loadBeeperActions"
+                tools:ignore="UsingOnClickInXml">
 
                 <TextView
                     style="@style/roboto_medium_16dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="18dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="0"
                     android:text="@string/beeper"/>
 
@@ -48,7 +49,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_gravity="center|right"
-                    android:layout_marginRight="18dp"
+                    android:layout_marginEnd="18dp"
                     android:layout_weight="0"
                     android:src="@drawable/right" />
             </TableRow>
@@ -59,12 +60,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/white"
-                android:onClick="loadLedActions">
+                android:onClick="loadLedActions"
+                tools:ignore="UsingOnClickInXml">
 
                 <TextView
                     style="@style/roboto_medium_16dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="18dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="0"
                     android:text="@string/led_control"/>
 
@@ -79,7 +81,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_gravity="center|right"
-                    android:layout_marginRight="18dp"
+                    android:layout_marginEnd="18dp"
                     android:layout_weight="0"
                     android:src="@drawable/right" />
             </TableRow>
@@ -92,12 +94,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/white"
-                android:onClick="symbologiesClicked">
+                android:onClick="symbologiesClicked"
+                tools:ignore="UsingOnClickInXml">
 
                 <TextView
                     style="@style/roboto_medium_16dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="18dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="0"
                     android:text="@string/symbologies"/>
 
@@ -112,7 +115,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_gravity="center|right"
-                    android:layout_marginRight="18dp"
+                    android:layout_marginEnd="18dp"
                     android:layout_weight="0"
                     android:src="@drawable/right" />
             </TableRow>
@@ -169,7 +172,7 @@
                     android:id="@+id/trigger_text"
                     style="@style/roboto_medium_16dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:layout_marginStart="@dimen/app_margin_left"
                     android:layout_weight="0"
                     android:text="@string/trigger"/>
 
@@ -187,14 +190,14 @@
                     android:clickable="true"
                     android:onClick="pullTrigger"
                     android:text="Pull"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp" />
+                    android:paddingEnd="20dp"
+                    android:paddingStart="20dp" />
 
                 <View
                     android:layout_width="0.4dip"
                     android:layout_height="30dp"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
                     android:layout_marginTop="20dp"
                     android:layout_weight="0"
                     android:background="@color/dark_gray" />
@@ -207,8 +210,8 @@
                     android:clickable="true"
                     android:onClick="releaseTrigger"
                     android:text="Release"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="@dimen/app_margin_right" />
+                    android:paddingStart="20dp"
+                    android:paddingEnd="@dimen/app_margin_right" />
             </TableRow>
             <include layout="@layout/normal_divider" />
 
@@ -222,7 +225,7 @@
                     android:id="@+id/layout_picklist"
                     android:layout_width="0dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="18dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="85"
                     android:background="@android:color/white"
                     android:gravity="center_vertical"
@@ -246,7 +249,8 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_weight="25"
-                    android:paddingEnd="18dp" />
+                    android:paddingEnd="18dp"
+                    android:paddingStart="18dp"/>
             </TableRow>
 
             <include layout="@layout/normal_divider" />
@@ -260,7 +264,7 @@
                 <TextView
                     style="@style/roboto_medium_16dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="18dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="85"
                     android:text="@string/aim_guide"/>
 
@@ -278,8 +282,8 @@
                     android:clickable="true"
                     android:onClick="aimOn"
                     android:text="On"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="20dp" />
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp" />
 
                 <View
                     android:layout_width="0.4dip"
@@ -298,8 +302,8 @@
                     android:clickable="true"
                     android:onClick="aimOff"
                     android:text="Off"
-                    android:paddingLeft="20dp"
-                    android:paddingRight="@dimen/app_margin_right" />
+                    android:paddingStart="20dp"
+                    android:paddingEnd="@dimen/app_margin_right" />
 
             </TableRow>
 
@@ -310,13 +314,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/white"
-                android:onClick="vibrationFeedback">
+                android:onClick="vibrationFeedback"
+                tools:ignore="UsingOnClickInXml">
 
                 <TextView
                     android:id="@+id/vibration_feedback_text"
                     style="@style/roboto_medium_16dp"
                     android:layout_height="60dp"
-                    android:layout_marginLeft="18dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="0"
                     android:text="@string/vibration_feedback"/>
 
@@ -331,7 +336,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
                     android:layout_gravity="center|right"
-                    android:layout_marginRight="18dp"
+                    android:layout_marginEnd="18dp"
                     android:layout_weight="0"
                     android:src="@drawable/right" />
             </TableRow>
@@ -341,7 +346,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="60dp"
-                android:layout_marginLeft="18dp"
+                android:layout_marginStart="18dp"
                 android:layout_weight="85"
                 android:background="@android:color/white"
                 android:gravity="center_vertical"
@@ -356,8 +361,10 @@
                     android:background="@android:color/white"
                     android:onClick="updateFirmware"
                     android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
                     android:text="@string/updateFirmware"
-                    android:textAlignment="textStart" />
+                    android:textAlignment="textStart"
+                    tools:ignore="NestedWeights,UsingOnClickInXml" />
 
                 <TextView
                     android:id="@+id/firmwareUpdateStatus"
@@ -375,6 +382,7 @@
                     android:background="@android:color/white"
                     android:onClick="startFirmware"
                     android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
                     android:text="@string/start_new_firmware"
                     android:textAlignment="textStart" />
 
@@ -388,6 +396,7 @@
                     android:background="@android:color/white"
                     android:onClick="abortFirmware"
                     android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
                     android:text="@string/abort_update_firmware"
                     android:textAlignment="textStart" />
             </LinearLayout>

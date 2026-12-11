@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="com.zebra.scannercontrol.app.activities.LEDActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.LEDActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -27,6 +27,8 @@
             app:popupTheme="@style/AppTheme.PopupOverlay" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <include layout="@layout/content_led_control" />
+    <include
+        android:id="@+id/content_led_control"
+        layout="@layout/content_led_control" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

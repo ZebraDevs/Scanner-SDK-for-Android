@@ -8,7 +8,7 @@
 
     android:orientation="vertical"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.ScaleActivity"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.ScaleActivity"
     tools:showIn="@layout/app_bar_scale">
 
     <TextView
@@ -16,7 +16,7 @@
         style="@style/roboto_regular_16dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/app_margin_left"
+        android:layout_marginStart="@dimen/app_margin_left"
         android:layout_marginTop="@dimen/app_margin_left"
         android:background="@android:color/transparent"
         android:text="@string/no_scale" />
@@ -36,7 +36,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="10dp"
                 android:background="@color/light_gray" />
-
 
 
             <TableRow
@@ -123,7 +122,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@android:color/white"
-                    android:orientation="vertical"></LinearLayout>
+                    android:orientation="vertical" />
 
                 <TextView
                     android:id="@+id/txtWeightMeasured"
@@ -153,7 +152,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@android:color/white"
-                    android:orientation="vertical"></LinearLayout>
+                    android:orientation="vertical" />
 
                 <TextView
                     android:id="@+id/txtWeightUnit"
@@ -183,7 +182,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@android:color/white"
-                    android:orientation="vertical"></LinearLayout>
+                    android:orientation="vertical" />
 
                 <TextView
                     android:id="@+id/txtWeightStatus"
@@ -214,7 +213,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@android:color/white"
-                    android:orientation="vertical"></LinearLayout>
+                    android:orientation="vertical" />
 
                 <TextView
                     android:id="@+id/txtLiveWeight"

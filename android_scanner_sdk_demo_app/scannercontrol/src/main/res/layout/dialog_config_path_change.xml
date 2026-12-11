@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_margin="@dimen/app_default_margin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            style="@style/roboto_medium_20dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/app_margin_right"
+            android:text="@string/config_change_path" />
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/roboto_regular_16dp_blue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=">" />
+
+            <TextView
+                style="@style/roboto_regular_14dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/app_margin_right"
+                android:paddingStart="10dp"
+                android:text="@string/config_change_path_plugin_msg_1" />
+
+        </TableRow>
+
+        <TextView
+            style="@style/roboto_regular_14dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="@dimen/app_margin_right"
+            android:paddingStart="10dp"
+            android:text="@string/config_change_path_plugin_msg_2" />
+
+        <TextView
+            android:id="@+id/btn_ok"
+            style="@style/roboto_regular_20dp_blue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right"
+            android:clickable="true"
+            android:gravity="right"
+            android:paddingLeft="30dp"
+            android:paddingTop="@dimen/app_margin_right"
+            android:paddingRight="30dp"
+            android:paddingBottom="30dp"
+            android:text="@string/ok" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

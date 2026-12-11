@@ -27,26 +27,23 @@
         android:textSize="@dimen/info_message_font_size"
         android:text="@string/info_top" />
 
-       <LinearLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:background="@android:color/white"
         android:gravity="right">
 
-           <ImageView
+        <ImageView
             android:id="@+id/img_bth_logo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginRight="10dp"
             android:src="@drawable/bt"
-            android:contentDescription="@string/bt_logo"/>
+            android:contentDescription="@string/bt_logo" />
 
     </LinearLayout>
-
-
-
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -62,10 +59,9 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@android:color/white"/>
+            android:background="@android:color/white" />
 
     </LinearLayout>
-
 
     <TextView
         android:id="@+id/info_bottom_message"
@@ -75,14 +71,13 @@
         android:background="@android:color/white"
         android:textSize="@dimen/info_message_font_size"
         android:text="@string/info_bottom"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginBottom="10dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:background="@android:color/white">
-
 
         <!--TextView
             android:id="@+id/copyright_message"
@@ -108,6 +103,6 @@
             android:textSize="16sp"
             android:text="@string/version" /-->
 
-        </LinearLayout>
+    </LinearLayout>
 
 </LinearLayout>

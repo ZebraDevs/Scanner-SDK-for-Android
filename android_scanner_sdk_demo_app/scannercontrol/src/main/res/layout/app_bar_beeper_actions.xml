@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="com.zebra.scannercontrol.app.activities.BeeperActionsActivity">
+    tools:context="com.zebra.scannercontrol.app.ui.activities.BeeperActionsActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -27,6 +27,8 @@
             app:popupTheme="@style/AppTheme.PopupOverlay" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <include layout="@layout/content_beeper_actions" />
+    <include
+        android:id="@+id/content_beeper_actions"
+        layout="@layout/content_beeper_actions" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

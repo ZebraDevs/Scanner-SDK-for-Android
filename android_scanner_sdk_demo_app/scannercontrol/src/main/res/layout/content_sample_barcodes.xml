@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +8,7 @@
 
     android:orientation="vertical"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.SampleBarcodes"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.SampleBarcodesActivity"
     tools:showIn="@layout/app_bar_sample_barcodes">
 
     <TableRow
@@ -57,7 +58,7 @@
                         android:text="@string/upc" />
                 </TableRow>
 
-                <View xmlns:android="http://schemas.android.com/apk/res/android"
+                <View
                     android:layout_width="match_parent"
                     android:layout_height="0.25dip"
                     android:layout_marginLeft="10dp"
@@ -80,7 +81,7 @@
                         android:text="@string/code128" />
                 </TableRow>
 
-                <View xmlns:android="http://schemas.android.com/apk/res/android"
+                <View
                     android:layout_width="match_parent"
                     android:layout_height="0.25dip"
                     android:layout_marginLeft="10dp"
@@ -103,7 +104,7 @@
                         android:text="@string/datamatrix" />
                 </TableRow>
 
-                <View xmlns:android="http://schemas.android.com/apk/res/android"
+                <View
                     android:layout_width="match_parent"
                     android:layout_height="0.25dip"
                     android:layout_marginLeft="10dp"
@@ -111,13 +112,13 @@
                     android:background="@android:color/darker_gray" />
             </RadioGroup>
             <ImageView
+                android:id="@+id/img_barcode"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
                 android:background="@android:color/white"
-                android:id="@+id/img_barcode"
-                android:src="@drawable/upc"
+                android:paddingBottom="20dp"
                 android:paddingTop="20dp"
-                android:paddingBottom="20dp" />
+                android:src="@drawable/upc" />
         </LinearLayout>
     </ScrollView>
 

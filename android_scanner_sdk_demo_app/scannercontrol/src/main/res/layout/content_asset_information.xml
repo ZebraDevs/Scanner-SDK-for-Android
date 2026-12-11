@@ -5,15 +5,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-
     android:background="@color/light_gray"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.zebra.scannercontrol.app.activities.AssertActivity"
+    tools:context="com.zebra.scannercontrol.app.ui.activities.AssertActivity"
     tools:showIn="@layout/app_bar_asset_info">
+
     <View
         android:layout_width="match_parent"
         android:layout_height="10dp"
         android:background="@color/light_gray" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -24,186 +25,187 @@
             android:layout_weight="1"
             android:background="@color/light_gray"
             android:orientation="vertical">
-    <TableRow
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@android:color/white" >
 
-        <TextView
-            style="@style/roboto_medium_16dp"
-            android:id="@+id/titleModel"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_height="match_parent"
-            android:text="@string/model" />
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@android:color/white">
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/white"
-            android:orientation="vertical"></LinearLayout>
+                <TextView
+                    style="@style/roboto_medium_16dp"
+                    android:id="@+id/titleModel"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:text="@string/model" />
 
-        <TextView
-            style="@style/roboto_regular_16dp"
-            android:id="@+id/txtModel"
-            android:layout_height="match_parent"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:text=""/>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:orientation="vertical" />
 
-    </TableRow>
+                <TextView
+                    style="@style/roboto_regular_16dp"
+                    android:id="@+id/txtModel"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="@dimen/app_margin_right"
+                    android:text="" />
 
-    <include layout="@layout/normal_divider" />
+            </TableRow>
 
-    <TableRow
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@android:color/white" >
+            <include layout="@layout/normal_divider" />
 
-        <TextView
-            style="@style/roboto_medium_16dp"
-            android:id="@+id/titleSerial"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_height="match_parent"
-            android:text="@string/serial" />
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@android:color/white">
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/white"
-            android:orientation="vertical"></LinearLayout>
+                <TextView
+                    style="@style/roboto_medium_16dp"
+                    android:id="@+id/titleSerial"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:text="@string/serial" />
 
-        <TextView
-            style="@style/roboto_regular_16dp"
-            android:id="@+id/txtSerial"
-            android:layout_height="match_parent"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:text=""/>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:orientation="vertical" />
 
-    </TableRow>
+                <TextView
+                    style="@style/roboto_regular_16dp"
+                    android:id="@+id/txtSerial"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="@dimen/app_margin_right"
+                    android:text="" />
 
-    <include layout="@layout/normal_divider" />
+            </TableRow>
 
-    <TableRow
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@android:color/white" >
+            <include layout="@layout/normal_divider" />
 
-        <TextView
-            style="@style/roboto_medium_16dp"
-            android:id="@+id/titleFW"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_height="match_parent"
-            android:text="@string/firmware" />
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@android:color/white">
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/white"
-            android:orientation="vertical"></LinearLayout>
+                <TextView
+                    style="@style/roboto_medium_16dp"
+                    android:id="@+id/titleFW"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:text="@string/firmware" />
 
-        <TextView
-            style="@style/roboto_regular_16dp"
-            android:id="@+id/txtFW"
-            android:layout_height="match_parent"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:text=""/>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:orientation="vertical" />
 
-    </TableRow>
+                <TextView
+                    style="@style/roboto_regular_16dp"
+                    android:id="@+id/txtFW"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="@dimen/app_margin_right"
+                    android:text="" />
 
-    <include layout="@layout/normal_divider" />
+            </TableRow>
 
-    <TableRow
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@android:color/white" >
+            <include layout="@layout/normal_divider" />
 
-        <TextView
-            style="@style/roboto_medium_16dp"
-            android:id="@+id/titleDOM"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_height="match_parent"
-            android:text="@string/dateofmanufactured" />
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@android:color/white">
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/white"
-            android:orientation="vertical"></LinearLayout>
+                <TextView
+                    style="@style/roboto_medium_16dp"
+                    android:id="@+id/titleDOM"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:text="@string/dateofmanufactured" />
 
-        <TextView
-            style="@style/roboto_regular_16dp"
-            android:id="@+id/txtDOM"
-            android:layout_height="match_parent"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:text=""/>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:orientation="vertical" />
 
-    </TableRow>
+                <TextView
+                    style="@style/roboto_regular_16dp"
+                    android:id="@+id/txtDOM"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="@dimen/app_margin_right"
+                    android:text="" />
 
-    <include layout="@layout/normal_divider" />
+            </TableRow>
 
+            <include layout="@layout/normal_divider" />
 
-    <TableRow
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@android:color/white" >
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@android:color/white">
 
-        <TextView
-            style="@style/roboto_medium_16dp"
-            android:id="@+id/title_name"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_height="match_parent"
-            android:text="@string/scanner_name" />
+                <TextView
+                    style="@style/roboto_medium_16dp"
+                    android:id="@+id/title_name"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:text="@string/scanner_name" />
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/white"
-            android:orientation="vertical"></LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:orientation="vertical" />
 
-        <TextView
-            style="@style/roboto_regular_16dp"
-            android:id="@+id/txt_scanner_name"
-            android:layout_height="match_parent"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:text=""/>
+                <TextView
+                    style="@style/roboto_regular_16dp"
+                    android:id="@+id/txt_scanner_name"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="@dimen/app_margin_right"
+                    android:text="" />
 
-    </TableRow>
+            </TableRow>
 
-    <include layout="@layout/normal_divider" />
+            <include layout="@layout/normal_divider" />
 
-    <TableRow
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="@android:color/white" >
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@android:color/white">
 
-        <TextView
-            style="@style/roboto_medium_16dp"
-            android:id="@+id/config_file_name"
-            android:layout_marginLeft="@dimen/app_margin_left"
-            android:layout_height="match_parent"
-            android:text="@string/config" />
+                <TextView
+                    style="@style/roboto_medium_16dp"
+                    android:id="@+id/config_file_name"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="@dimen/app_margin_left"
+                    android:text="@string/config" />
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/white"
-            android:orientation="vertical"></LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/white"
+                    android:orientation="vertical" />
 
-        <TextView
-            style="@style/roboto_regular_16dp"
-            android:id="@+id/txtConfigName"
-            android:layout_height="match_parent"
-            android:layout_marginRight="@dimen/app_margin_right"
-            android:text=""/>
+                <TextView
+                    style="@style/roboto_regular_16dp"
+                    android:id="@+id/txtConfigName"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="@dimen/app_margin_right"
+                    android:text="" />
 
-    </TableRow>
+            </TableRow>
 
-    <include layout="@layout/normal_divider" />
+            <include layout="@layout/normal_divider" />
+
         </LinearLayout>
     </ScrollView>
 
